@@ -1,1 +1,8 @@
-owasp
+owasp pipeline
+
+stage('OWASP Dependency Check') {
+  steps {
+    dependencyCheck additionalArguments: '--scan ./', odcInstallation: 'dc'  //should match the name you gave in Jenkins Global Tool Configuration for OWASP Dependency Check.
+    dependencyCheckPublisher pattern: '**/dependency-check-report.xml'
+  }
+}
