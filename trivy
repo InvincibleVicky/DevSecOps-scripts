@@ -7,3 +7,19 @@ echo deb https://aquasecurity.github.io/trivy-repo/deb $(lsb_release -sc) main |
 
 sudo apt-get update
 sudo apt-get install trivy -y
+
+
+To scan image
+trivy image <package name like redis>
+this will show the image details of redis
+
+To scan file system (fs)
+
+
+stage("trivy"){
+            steps{
+                sh "trivy fs --format table -o trivy-fs-report.html ."
+            }
+        }
+
+
